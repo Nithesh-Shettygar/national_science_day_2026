@@ -1,21 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>National Science Day 2026 · Hackathon</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         /* === SCIENCE DAY COLOUR THEME — deep teal, vibrant cyan, cosmic purple accents === */
         :root {
             --primary-bg: #0B1120;
-            /* deep space blue-black */
             --accent-glow: #0ea5e9;
-            /* bright cyan (science/tech) */
             --accent-soft: #2dd4bf;
-            /* teal (innovation) */
             --glass: rgba(10, 30, 50, 0.3);
             --glass-border: rgba(56, 189, 248, 0.2);
             --text-main: #f0f9ff;
@@ -41,7 +36,6 @@
             background-image:
                 linear-gradient(rgba(2, 10, 22, 0.92), rgba(2, 10, 22, 0.92)),
                 url('/assets/science.png');
-            /* same cosmic/science image */
             background-attachment: fixed;
             background-size: cover;
             background-position: center;
@@ -69,7 +63,7 @@
             transform: scale(1.02);
         }
 
-        /* --- HERO SECTION --- */
+        /* --- HERO SECTION (anchor for back‑to‑top) --- */
         .hero {
             position: relative;
             min-height: 100vh;
@@ -99,7 +93,7 @@
             text-shadow: 0 0 40px rgba(14, 165, 233, 0.3);
         }
 
-        /* --- THEME BLOCK (science day colours) --- */
+        /* --- THEME BLOCK --- */
         .hackathon-theme-container {
             margin-bottom: 4rem;
         }
@@ -125,7 +119,7 @@
             text-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
         }
 
-        /* --- EVENT BADGES (glass with cyan shimmer) --- */
+        /* --- EVENT BADGES --- */
         .event-badge-container {
             display: inline-flex;
             align-items: center;
@@ -166,12 +160,11 @@
             background: rgba(56, 189, 248, 0.3);
         }
 
-        /* --- TIMELINE SECTION (cards with science‑day palette) --- */
+        /* --- TIMELINE SECTION --- */
         .timeline-section {
-            padding: 120px 1.5rem;
+            padding: 120px 1.5rem 60px;
             position: relative;
             z-index: 1;
-            /* This creates the separate fixed background for this section */
             background-image:
                 linear-gradient(rgba(11, 17, 32, 0.85), rgba(11, 17, 32, 0.85)),
                 url('/assets/bg.png');
@@ -230,12 +223,20 @@
             position: relative;
             margin-bottom: 4rem;
             width: 100%;
+            opacity: 0;
+            transform: translateX(0);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .timeline-card-wrapper.left {
+            transform: translateX(-50px);
         }
 
         .timeline-card-wrapper.right {
             justify-content: flex-start;
             padding-right: 0;
             padding-left: 50%;
+            transform: translateX(50px);
         }
 
         .timeline-card {
@@ -300,7 +301,6 @@
             line-height: 1.5;
         }
 
-        /* Live indicator (teal pulse) */
         .live-indicator {
             position: absolute;
             top: 1.5rem;
@@ -323,29 +323,120 @@
         }
 
         @keyframes pulse {
-            0% {
-                transform: scale(0.9);
-                opacity: 1;
-                box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
-            }
-
-            70% {
-                transform: scale(1);
-                opacity: 1;
-                box-shadow: 0 0 0 10px rgba(45, 212, 191, 0);
-            }
-
-            100% {
-                transform: scale(0.9);
-                opacity: 1;
-                box-shadow: 0 0 0 0 rgba(45, 212, 191, 0);
-            }
+            0% { transform: scale(0.9); opacity: 1; box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7); }
+            70% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
+            100% { transform: scale(0.9); opacity: 1; box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
         }
 
-        /* --- CTA BUTTON (science gradient) --- */
+        /* --- RULES & REGULATIONS SECTION --- */
+        .rules-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 70px 1.5rem 80px;
+            background: transparent;
+            position: relative;
+            z-index: 2;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .rules-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            border-radius: 42px;
+            padding: 3rem 3rem 3.5rem;
+            box-shadow: 0 25px 45px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(45, 212, 191, 0.15);
+        }
+
+        .rules-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .rules-header .theme-label {
+            color: var(--accent-soft);
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .rules-header h2 {
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            font-weight: 800;
+            background: linear-gradient(to right, #99f6e4, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .rule-card {
+            background: rgba(10, 25, 45, 0.7);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            transition: 0.25s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .rule-card:hover {
+            border-color: #2dd4bf;
+            background: rgba(15, 30, 50, 0.8);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 25px -12px #0ea5e9;
+        }
+
+        .rule-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            filter: drop-shadow(0 0 6px #0ea5e9);
+        }
+
+        .rule-card h3 {
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .rule-card p {
+            color: #b9d3f0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .rule-card ul {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+
+        .rule-card li {
+            color: #b0c9e0;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1.4rem;
+            position: relative;
+        }
+
+        .rule-card li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-soft);
+            font-weight: 700;
+        }
+
+        /* --- CTA BUTTON --- */
         .cta-container {
             text-align: center;
-            padding: 80px 1.5rem 100px;
+            padding: 60px 1.5rem 100px;
             background: transparent;
             position: relative;
             z-index: 1;
@@ -373,7 +464,45 @@
             background: linear-gradient(145deg, #0ea5e9, #2dd4bf);
         }
 
-        /* --- UPDATED FOOTER LAYOUT --- */
+        /* --- BACK TO TOP BUTTON (up arrow) --- */
+        .back-to-top {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 56px;
+            height: 56px;
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.5px solid var(--accent-glow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-soft);
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(14, 165, 233, 0.3);
+            transition: all 0.25s ease;
+            z-index: 999;
+            opacity: 0.9;
+        }
+
+        .back-to-top:hover {
+            background: rgba(20, 40, 60, 0.9);
+            border-color: var(--accent-soft);
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 20px 30px rgba(45, 212, 191, 0.4);
+            color: white;
+        }
+
+        .back-to-top svg {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+        }
+
+        /* --- FOOTER (unchanged) --- */
         footer {
             background: rgba(2, 8, 18, 0.98);
             backdrop-filter: blur(10px);
@@ -385,11 +514,9 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            /* Aligns content to the top */
             gap: 40px;
             margin-bottom: 40px;
             max-width: 1200px;
-            /* Prevents the footer from getting too wide on ultra-wide screens */
             margin-left: auto;
             margin-right: auto;
         }
@@ -403,9 +530,7 @@
 
         .footer-right {
             flex: 1;
-            /* Changed to 1 to balance with the left side */
             text-align: right;
-            /* Align text to the right for a clean "book-end" look */
         }
 
         .footer-description {
@@ -414,7 +539,6 @@
             line-height: 1.6;
             max-width: 500px;
             margin-left: auto;
-            /* Keeps description pushed to the right since text is right-aligned */
         }
 
         .footer-logo {
@@ -443,79 +567,6 @@
             text-transform: uppercase;
         }
 
-        /* Mobile Fix */
-        @media (max-width: 768px) {
-            .footer-container {
-                flex-direction: column;
-                gap: 30px;
-                text-align: center;
-                align-items: center;
-                /* Centers everything on mobile */
-            }
-
-            .footer-left,
-            .footer-right {
-                align-items: center;
-                text-align: center;
-                width: 100%;
-            }
-
-            .footer-description {
-                margin-left: auto;
-                margin-right: auto;
-                /* Centers the text block on mobile */
-            }
-        }
-
-        /* Mobile Fix */
-        @media (max-width: 768px) {
-            .footer-container {
-                flex-direction: column;
-                gap: 30px;
-                text-align: center;
-            }
-
-            .footer-left,
-            .footer-right {
-                align-items: center;
-                text-align: center;
-            }
-
-            .footer-right .footer-links {
-                justify-content: center;
-            }
-        }
-
-        .developed-by {
-            margin-top: 10px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-        }
-
-        .team-name {
-            color: var(--accent-soft);
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        /* --- MOBILE FOOTER --- */
-        @media (max-width: 768px) {
-            .footer-container {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .footer-left {
-                align-items: center;
-            }
-
-            .footer-right .footer-links {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-
         .copyright {
             color: #4f6883;
             font-size: 0.75rem;
@@ -525,240 +576,249 @@
 
         /* --- MOBILE ADJUSTMENTS --- */
         @media (max-width: 768px) {
-            header {
-                padding: 1.5rem 1rem;
-            }
-
-            .uni-logo {
-                height: 100px;
-            }
-
-            .hero {
-                padding-top: 200px;
-            }
-
-            .event-badge-container {
-                flex-direction: column;
-                gap: 1.5rem;
-                padding: 2rem;
-                width: 100%;
-            }
-
-            .badge-divider {
-                width: 60px;
-                height: 1px;
-            }
-
-            .timeline-track {
-                left: 30px;
-            }
-
-            .timeline-card-wrapper,
-            .timeline-card-wrapper.right {
-                justify-content: flex-start;
-                padding-left: 60px;
-                padding-right: 0;
-            }
-
-            .timeline-dot {
-                left: 30px;
-            }
-
-            .timeline-card {
-                width: 100%;
-                margin: 0;
-            }
-        }
-
-        /* initial animation states */
-        .timeline-card-wrapper {
-            opacity: 0;
-            transform: translateX(0);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .timeline-card-wrapper.left {
-            transform: translateX(-50px);
-        }
-
-        .timeline-card-wrapper.right {
-            transform: translateX(50px);
+            header { padding: 1.5rem 1rem; }
+            .uni-logo { height: 100px; }
+            .hero { padding-top: 200px; }
+            .event-badge-container { flex-direction: column; gap: 1.5rem; padding: 2rem; width: 100%; }
+            .badge-divider { width: 60px; height: 1px; }
+            .timeline-track { left: 30px; }
+            .timeline-card-wrapper, .timeline-card-wrapper.right { justify-content: flex-start; padding-left: 60px; padding-right: 0; }
+            .timeline-dot { left: 30px; }
+            .timeline-card { width: 100%; margin: 0; }
+            .footer-container { flex-direction: column; gap: 30px; text-align: center; align-items: center; }
+            .footer-left, .footer-right { align-items: center; text-align: center; width: 100%; }
+            .footer-description { margin-left: auto; margin-right: auto; }
+            .rules-container { padding: 2rem 1.5rem; }
+            .rules-grid { grid-template-columns: 1fr; }
+            .back-to-top { bottom: 1.5rem; right: 1.5rem; width: 48px; height: 48px; }
         }
     </style>
 </head>
-
 <body>
 
-    <header>
-        <img src="/assets/yenepoya.png" alt="University Logo" class="uni-logo">
-    </header>
+<header>
+    <img src="/assets/yenepoya.png" alt="University Logo" class="uni-logo">
+</header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <h1>National Science Day 2026</h1>
-
-                <div class="hackathon-theme-container">
-                    <span class="theme-label">Theme for Hackathon</span>
-                    <p class="theme-text">Women in Science: Catalysing Viksit Bharat</p>
-                </div>
-
-                <div class="event-badge-container">
-                    <div class="badge-item">
-                        <span class="badge-label">Event Date</span>
-                        <span class="badge-value">24 • 02 • 2026</span>
-                    </div>
-                    <div class="badge-divider"></div>
-                    <div class="badge-item">
-                        <span class="badge-label">Challenge</span>
-                        <span class="badge-value">08 Hour Hackathon</span>
-                    </div>
-                    <div class="badge-divider"></div>
-                    <div class="badge-item">
-                        <span class="badge-label">Venue</span>
-                        <span class="badge-value">YMK Auditorium, Kulur</span>
-                    </div>
-                </div>
+<main>
+    <!-- Hero section serves as the top anchor (id="top") -->
+    <section class="hero" id="top">
+        <div class="hero-content">
+            <h1>National Science Day 2026</h1>
+            <div class="hackathon-theme-container">
+                <span class="theme-label">Theme for Hackathon</span>
+                <p class="theme-text">Women in Science: Catalysing Viksit Bharat</p>
             </div>
-        </section>
-
-        <section class="timeline-section">
-            <div class="section-header" style="text-align: center; margin-bottom: 4rem;">
-                <span class="theme-label" style="color: #2dd4bf; margin-bottom: 0.5rem; display: block;">The
-                    Roadmap</span>
-                <h2 class="section-title" style="margin-bottom: 1rem;">Event Flow</h2>
-                <p style="color: #b0c9e0; max-width: 600px; margin: 0 auto;">An intensive 8-hour journey from concept to
-                    reality.</p>
-            </div>
-
-            <div class="timeline-container">
-                <div class="timeline-track"></div>
-
-                <div class="timeline-card-wrapper left">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="card-time">08:15 AM</div>
-                        <div class="card-content">
-                            <h3>Reporting</h3>
-                            <p>Participants check-in and set up their workstations. Final environment checks and
-                                technical registrations are completed.</p>
-                        </div>
-                    </div>
+            <div class="event-badge-container">
+                <div class="badge-item">
+                    <span class="badge-label">Event Date</span>
+                    <span class="badge-value">24 • 02 • 2026</span>
                 </div>
-
-                <div class="timeline-card-wrapper right">
-                    <div class="timeline-dot active"></div>
-                    <div class="timeline-card">
-                        <div class="card-time">08:30 AM</div>
-                        <div class="card-content">
-                            <h3>Hackathon Begins</h3>
-                            <p>The countdown ends and the 8-hour sprint officially kicks off. Teams begin brainstorming
-                                their core architecture and initial logic.</p>
-                        </div>
-                        <div class="live-indicator"><span></span>Live Dev</div>
-                    </div>
+                <div class="badge-divider"></div>
+                <div class="badge-item">
+                    <span class="badge-label">Challenge</span>
+                    <span class="badge-value">08 Hours Hackathon</span>
                 </div>
-
-                <div class="timeline-card-wrapper left">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="card-time">08:45 - 09:45 AM</div>
-                        <div class="card-content">
-                            <h3>Briefing</h3>
-                            <p>A detailed session explaining the specific problem statements, judging criteria, and the
-                                "Women in Science" theme integration requirements.</p>
-                        </div>
-                    </div>
+                <div class="badge-divider"></div>
+                <div class="badge-item">
+                    <span class="badge-label">Venue</span>
+                    <span class="badge-value">YMK Auditorium, Kulur</span>
                 </div>
-
-                <div class="timeline-card-wrapper right">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="card-time">12:45 - 02:00 PM</div>
-                        <div class="card-content">
-                            <h3>Mentoring</h3>
-                            <p>Industry experts and academic leads visit each table to provide technical guidance, debug
-                                complex issues, and refine project roadmaps.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-card-wrapper left">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="card-time">04:30 PM</div>
-                        <div class="card-content">
-                            <h3>Final Submission</h3>
-                            <p>Development stops. Teams push their final code, prepare their documentation, and ensure
-                                their prototypes are ready for the jury presentation.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <section class="cta-container">
-                <a href="#" class="register-btn">Register for Hackathon</a>
-            </section>
-        </section>
-
-
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-left">
-                <img src="/assets/yen.png" alt="University Logo" class="footer-logo">
-
-            </div>
-
-            <div class="footer-right">
-                <h4 style="color: var(--accent-soft); margin-bottom: 0.5rem; font-size: 1rem;">About the Institution
-                </h4>
-                <p class="footer-description">
-                    Yenepoya (Deemed to be University) is committed to providing quality education and fostering
-                    research
-                    in health sciences and technology. With a legacy of excellence, we strive to empower the next
-                    generation
-                    of innovators through initiatives like National Science Day.
-                </p>
-
             </div>
         </div>
+    </section>
 
-        <div class="footer-bottom">
-            <p class="copyright">&copy; 2026 Yenepoya University. All rights reserved.</p>
-            <p class="developed-by">Developed by <span class="team-name">Team Yenova</span></p>
+    <section class="timeline-section">
+        <div class="section-header" style="text-align: center; margin-bottom: 4rem;">
+            <span class="theme-label" style="color: #2dd4bf; margin-bottom: 0.5rem; display: block;">The Roadmap</span>
+            <h2 class="section-title" style="margin-bottom: 1rem;">Event Flow</h2>
+            <p style="color: #b0c9e0; max-width: 600px; margin: 0 auto;">An intensive 8-hour journey from concept to reality.</p>
         </div>
-    </footer>
 
-    <script>
-        (function () {
-            // intersection observer for timeline cards
-            const cards = document.querySelectorAll('.timeline-card-wrapper');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateX(0)';
-                    }
-                });
-            }, { threshold: 0.2 });
+        <div class="timeline-container">
+            <div class="timeline-track"></div>
 
+            <div class="timeline-card-wrapper left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="card-time">08:15 AM</div>
+                    <div class="card-content">
+                        <h3>Reporting</h3>
+                        <p>Participants check-in and set up their workstations. Final environment checks and technical registrations are completed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-card-wrapper right">
+                <div class="timeline-dot active"></div>
+                <div class="timeline-card">
+                    <div class="card-time">08:30 AM</div>
+                    <div class="card-content">
+                        <h3>Hackathon Begins</h3>
+                        <p>The countdown ends and the 8-hour sprint officially kicks off. Teams begin brainstorming their core architecture and initial logic.</p>
+                    </div>
+                    <div class="live-indicator"><span></span>Live Dev</div>
+                </div>
+            </div>
+
+            <div class="timeline-card-wrapper left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="card-time">08:45 - 09:45 AM</div>
+                    <div class="card-content">
+                        <h3>Briefing</h3>
+                        <p>A detailed session explaining the specific problem statements, judging criteria, and the "Women in Science" theme integration requirements.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-card-wrapper right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="card-time">12:45 - 02:00 PM</div>
+                    <div class="card-content">
+                        <h3>Mentoring</h3>
+                        <p>Industry experts and academic leads visit each table to provide technical guidance, debug complex issues, and refine project roadmaps.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-card-wrapper left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="card-time">04:30 PM</div>
+                    <div class="card-content">
+                        <h3>Final Submission</h3>
+                        <p>Development stops. Teams push their final code, prepare their documentation, and ensure their prototypes are ready for the jury presentation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RULES & REGULATIONS -->
+    <section class="rules-section">
+        <div class="rules-container">
+            <div class="rules-header">
+                <span class="theme-label">Hackathon Protocol</span>
+                <h2>Rules & Regulations</h2>
+                <p style="color: #b0c9e0; margin-top: 0.8rem;">Fair play, collaboration & innovation — governed by these guidelines.</p>
+            </div>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-icon">👥</div>
+                    <h3>Team composition</h3>
+                    <ul>
+                        <li>2–4 members per team</li>
+                        <li>At least one woman member mandatory (theme alignment)</li>
+                        <li>Cross‑department teams encouraged</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">💻</div>
+                    <h3>Code of conduct</h3>
+                    <ul>
+                        <li>All code must be written during the event</li>
+                        <li>Open source libraries permitted</li>
+                        <li>No plagiarised work; any prebuilt solution leads to disqualification</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">⚖️</div>
+                    <h3>Judging criteria</h3>
+                    <ul>
+                        <li>Innovation & relevance to "Women in Science"</li>
+                        <li>Technical complexity & completion</li>
+                        <li>Presentation & impact</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">⏱️</div>
+                    <h3>Timeline & submissions</h3>
+                    <ul>
+                        <li>Final submission: 04:30 PM sharp</li>
+                        <li>Push code to designated repository</li>
+                        <li>3‑minute pitch + demo for jury</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">📋</div>
+                    <h3>Disqualifiers</h3>
+                    <ul>
+                        <li>Late submission or off‑theme projects</li>
+                        <li>Disruptive behaviour / inappropriate content</li>
+                        <li>Hardware damage or misuse of venue</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🛠️</div>
+                    <h3>Resources</h3>
+                    <ul>
+                        <li>Wi‑Fi, power, and limited cloud credits</li>
+                        <li>Mentors available during mentoring slot</li>
+                        <li>Participants bring own laptops & dongles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-container">
+        <a href="#" class="register-btn">Register for Hackathon</a>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-left">
+            <img src="/assets/yen.png" alt="University Logo" class="footer-logo">
+        </div>
+        <div class="footer-right">
+            <h4 style="color: var(--accent-soft); margin-bottom: 0.5rem; font-size: 1rem;">YENEPOYA (Deemed to be University)</h4>
+            <p class="footer-description">
+                Yenepoya (Deemed to be University) brings you a world-class educational experience in the pristine
+                surroundings of a tranquil South Indian town. Accredited as 'A+' by NAAC and ranked 95th in the NIRF
+                ranking of 2024.
+            </p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Yenepoya University. All rights reserved.</p>
+        <p class="developed-by">Designed and Developed by <span class="team-name"> Team Yenova </span></p>
+    </div>
+</footer>
+
+<!-- BACK TO TOP BUTTON (up arrow) – links to hero section id="top" -->
+<a href="#top" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="30" height="30">
+        <path d="M12 4l-8 8h5v8h6v-8h5l-8-8z"/>
+    </svg>
+</a>
+
+<script>
+    (function () {
+        const cards = document.querySelectorAll('.timeline-card-wrapper');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                }
+            });
+        }, { threshold: 0.2 });
+
+        cards.forEach(card => observer.observe(card));
+
+        window.addEventListener('load', () => {
             cards.forEach(card => {
-                observer.observe(card);
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateX(0)';
+                }
             });
-
-            // also trigger once for already visible
-            window.addEventListener('load', () => {
-                cards.forEach(card => {
-                    const rect = card.getBoundingClientRect();
-                    if (rect.top < window.innerHeight - 100) {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateX(0)';
-                    }
-                });
-            });
-        })();
-    </script>
+        });
+    })();
+</script>
 </body>
-
 </html>
