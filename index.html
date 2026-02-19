@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>National Science Day 2026 · Hackathon</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
     <style>
         /* === SCIENCE DAY COLOUR THEME — deep teal, vibrant cyan, cosmic purple accents === */
         :root {
@@ -35,7 +37,7 @@
             overflow-x: hidden;
             background-image:
                 linear-gradient(rgba(2, 10, 22, 0.92), rgba(2, 10, 22, 0.92)),
-                url('/assets/science.png');
+                url('./assets/science.png');
             background-attachment: fixed;
             background-size: cover;
             background-position: center;
@@ -82,10 +84,10 @@
         }
 
         .hero-content h1 {
-            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-size: clamp(2.5rem, 8vw, 4rem);
             font-weight: 800;
             letter-spacing: -0.04em;
-            margin-bottom: 2.5rem;
+            /* margin-bottom: 2.5rem; */
             background: linear-gradient(to bottom, #ffffff, #bae6fd);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -109,8 +111,20 @@
             opacity: 0.9;
         }
 
+        .theme-label2 {
+            display: block;
+            color: rgb(255, 255, 255);
+            /* text-transform: uppercase; */
+            letter-spacing: 0.1em;
+            font-weight: 900;
+            font-size: 1.4rem;
+            margin-top: 4rem;
+
+            opacity: 0.9;
+        }
+
         .theme-text {
-            font-size: clamp(1.4rem, 4.5vw, 2.5rem);
+            font-size: clamp(1.9rem, 4.5vw, 2.9rem);
             font-weight: 800;
             line-height: 1.2;
             background: linear-gradient(to right, #99f6e4, #38bdf8);
@@ -167,7 +181,7 @@
             z-index: 1;
             background-image:
                 linear-gradient(rgba(11, 17, 32, 0.85), rgba(11, 17, 32, 0.85)),
-                url('/assets/bg.png');
+                url('./assets/bg.png');
             background-attachment: fixed;
             background-size: cover;
             background-position: center;
@@ -323,9 +337,23 @@
         }
 
         @keyframes pulse {
-            0% { transform: scale(0.9); opacity: 1; box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7); }
-            70% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
-            100% { transform: scale(0.9); opacity: 1; box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+            0% {
+                transform: scale(0.9);
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                opacity: 1;
+                box-shadow: 0 0 0 10px rgba(45, 212, 191, 0);
+            }
+
+            100% {
+                transform: scale(0.9);
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(45, 212, 191, 0);
+            }
         }
 
         /* --- RULES & REGULATIONS SECTION --- */
@@ -576,249 +604,388 @@
 
         /* --- MOBILE ADJUSTMENTS --- */
         @media (max-width: 768px) {
-            header { padding: 1.5rem 1rem; }
-            .uni-logo { height: 100px; }
-            .hero { padding-top: 200px; }
-            .event-badge-container { flex-direction: column; gap: 1.5rem; padding: 2rem; width: 100%; }
-            .badge-divider { width: 60px; height: 1px; }
-            .timeline-track { left: 30px; }
-            .timeline-card-wrapper, .timeline-card-wrapper.right { justify-content: flex-start; padding-left: 60px; padding-right: 0; }
-            .timeline-dot { left: 30px; }
-            .timeline-card { width: 100%; margin: 0; }
-            .footer-container { flex-direction: column; gap: 30px; text-align: center; align-items: center; }
-            .footer-left, .footer-right { align-items: center; text-align: center; width: 100%; }
-            .footer-description { margin-left: auto; margin-right: auto; }
-            .rules-container { padding: 2rem 1.5rem; }
-            .rules-grid { grid-template-columns: 1fr; }
-            .back-to-top { bottom: 1.5rem; right: 1.5rem; width: 48px; height: 48px; }
+            header {
+                padding: 1.5rem 1rem;
+            }
+
+            .uni-logo {
+                height: 100px;
+            }
+
+            .hero {
+                padding-top: 200px;
+            }
+
+            .event-badge-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 2rem;
+                width: 100%;
+            }
+
+            .badge-divider {
+                width: 60px;
+                height: 1px;
+            }
+
+            .timeline-track {
+                left: 30px;
+            }
+
+            .timeline-card-wrapper,
+            .timeline-card-wrapper.right {
+                justify-content: flex-start;
+                padding-left: 60px;
+                padding-right: 0;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .timeline-card {
+                width: 100%;
+                margin: 0;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+                align-items: center;
+            }
+
+            .footer-left,
+            .footer-right {
+                align-items: center;
+                text-align: center;
+                width: 100%;
+            }
+
+            .footer-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .rules-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .back-to-top {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        /* --- PRIZE SECTION --- */
+        .prize-highlight {
+            text-align: center;
+            padding: 40px 1.5rem;
+
+        }
+
+        .prize-card {
+            display: inline-block;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9));
+            border: 2px solid var(--accent-soft);
+            padding: 2rem 4rem;
+            border-radius: 30px;
+            box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prize-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, var(--accent-glow), transparent 30%);
+            animation: rotate-glow 6s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes rotate-glow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .prize-amount {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            color: #fff;
+            display: block;
+            line-height: 1;
+            margin-top: 0.5rem;
+            text-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
         }
     </style>
 </head>
+
 <body>
 
-<header>
-    <img src="/assets/yenepoya.png" alt="University Logo" class="uni-logo">
-</header>
+    <header>
+        <img src="./assets/yenepoya.png" alt="University Logo" class="uni-logo">
+        <img src="./assets/iic.png" alt="icc Logo" class="uni-logo">
+    </header>
 
-<main>
-    <!-- Hero section serves as the top anchor (id="top") -->
-    <section class="hero" id="top">
-        <div class="hero-content">
-            <h1>National Science Day 2026</h1>
-            <div class="hackathon-theme-container">
-                <span class="theme-label">Theme for Hackathon</span>
-                <p class="theme-text">Women in Science: Catalysing Viksit Bharat</p>
+    <main>
+        <!-- Hero section serves as the top anchor (id="top") -->
+        <section class="hero" id="top">
+            <div class="hero-content">
+                <h1>National Science Day 2026</h1>
+                <span class="theme-label">Women in Science: Catalysing Viksit Bharat</span>
+                <div class="hackathon-theme-container">
+                    <span class="theme-label2">Theme for Hackathon</span>
+                    <p class="theme-text">AI for Healthcare</p>
+                </div>
+                <div class="event-badge-container">
+                    <div class="badge-item">
+                        <span class="badge-label">Event Date</span>
+                        <span class="badge-value">24 • 02 • 2026</span>
+                    </div>
+                    <div class="badge-divider"></div>
+                    <div class="badge-item">
+                        <span class="badge-label">Challenge</span>
+                        <span class="badge-value">8-Hour</span>
+                    </div>
+
+
+                    <div class="badge-divider"></div>
+                    <div class="badge-item">
+                        <span class="badge-label">Venue</span>
+                        <span class="badge-value">YMK Auditorium</span>
+                    </div>
+                </div>
+                <section class="prize-highlight">
+                    <div class="prize-card">
+                        <span class="theme-label" style="margin-bottom: 0;">Grand Prize Pool</span>
+                        <span class="prize-amount">₹10,000/-</span>
+                        <p
+                            style="color: var(--text-muted); font-size: 0.8rem; margin-top: 10px; font-weight: 600; letter-spacing: 1px;">
+                            CASH PRIZES & RECOGNITION</p>
+                    </div>
+                </section>
             </div>
-            <div class="event-badge-container">
-                <div class="badge-item">
-                    <span class="badge-label">Event Date</span>
-                    <span class="badge-value">24 • 02 • 2026</span>
-                </div>
-                <div class="badge-divider"></div>
-                <div class="badge-item">
-                    <span class="badge-label">Challenge</span>
-                    <span class="badge-value">08 Hours Hackathon</span>
-                </div>
-                <div class="badge-divider"></div>
-                <div class="badge-item">
-                    <span class="badge-label">Venue</span>
-                    <span class="badge-value">YMK Auditorium, Kulur</span>
-                </div>
+        </section>
+
+        <section class="timeline-section">
+            <div class="section-header" style="text-align: center; margin-bottom: 4rem;">
+                <span class="theme-label" style="color: #2dd4bf; margin-bottom: 0.5rem; display: block;">The
+                    Roadmap</span>
+                <h2 class="section-title" style="margin-bottom: 1rem;">Event Flow</h2>
+                <p style="color: #b0c9e0; max-width: 600px; margin: 0 auto;">An intensive 8-hour journey from concept to
+                    reality.</p>
             </div>
-        </div>
-    </section>
 
-    <section class="timeline-section">
-        <div class="section-header" style="text-align: center; margin-bottom: 4rem;">
-            <span class="theme-label" style="color: #2dd4bf; margin-bottom: 0.5rem; display: block;">The Roadmap</span>
-            <h2 class="section-title" style="margin-bottom: 1rem;">Event Flow</h2>
-            <p style="color: #b0c9e0; max-width: 600px; margin: 0 auto;">An intensive 8-hour journey from concept to reality.</p>
-        </div>
+            <div class="timeline-container">
+                <div class="timeline-track"></div>
 
-        <div class="timeline-container">
-            <div class="timeline-track"></div>
+                <div class="timeline-card-wrapper left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-time">08:15 AM</div>
+                        <div class="card-content">
+                            <h3>Reporting</h3>
+                            <p>Participants check-in and set up their workstations &
+                                Registrations.</p>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="timeline-card-wrapper left">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <div class="card-time">08:15 AM</div>
-                    <div class="card-content">
-                        <h3>Reporting</h3>
-                        <p>Participants check-in and set up their workstations. Final environment checks and technical registrations are completed.</p>
+                <div class="timeline-card-wrapper right">
+                    <div class="timeline-dot active"></div>
+                    <div class="timeline-card">
+                        <div class="card-time">08:30 AM</div>
+                        <div class="card-content">
+                            <h3>Hackathon Begins</h3>
+                            <p>The 8-hour sprint officially kicks off. A task for choosen problem statement will be
+                                given and teams begin brainstorming
+                                their core architecture and initial logic.</p>
+                        </div>
+                        <div class="live-indicator"><span></span>Live Dev</div>
+                    </div>
+                </div>
+
+                <div class="timeline-card-wrapper left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-time">08:45 - 09:45 AM</div>
+                        <div class="card-content">
+                            <h3>Briefing</h3>
+                            <p>A session explaining the choosen problem statemnt and given task, and theme integration
+                                requirements, judging criteria.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-card-wrapper right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-time">12:45 - 02:00 PM</div>
+                        <div class="card-content">
+                            <h3>Mentoring</h3>
+                            <p>Subject experts visit each team to provide technical guidance and refine project
+                                roadmaps.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-card-wrapper left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="card-time">04:30 PM</div>
+                        <div class="card-content">
+                            <h3>Final Submission</h3>
+                            <p>Development stops. Teams push their final code, prepare their documentation, and ensure
+                                their prototypes are ready for the jury presentation.</p>
+                        </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="timeline-card-wrapper right">
-                <div class="timeline-dot active"></div>
-                <div class="timeline-card">
-                    <div class="card-time">08:30 AM</div>
-                    <div class="card-content">
-                        <h3>Hackathon Begins</h3>
-                        <p>The countdown ends and the 8-hour sprint officially kicks off. Teams begin brainstorming their core architecture and initial logic.</p>
+        <!-- RULES & REGULATIONS -->
+        <section class="rules-section">
+            <div class="rules-container">
+                <div class="rules-header">
+                    <span class="theme-label">Hackathon Protocol</span>
+                    <h2>Rules & Regulations</h2>
+                    <p style="color: #b0c9e0; margin-top: 0.8rem;">Fair play, collaboration & innovation — governed by
+                        these guidelines.</p>
+                </div>
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">👥</div>
+                        <h3>Team Composition</h3>
+                        <ul>
+                            <li>4–5 members per team</li>
+                            <li>Team will comprise 3 IT students 1 Healthcare student and 1 Management student
+                                (optional)</li>
+                            <li>Atleast 1 women member must be there in the team</li>
+                        </ul>
                     </div>
-                    <div class="live-indicator"><span></span>Live Dev</div>
+                    <div class="rule-card">
+                        <div class="rule-icon">💻</div>
+                        <h3>Code of Conduct</h3>
+                        <ul>
+                            <li>No prebuilt solutions</li>
+                            <li>All code written during event hours</li>
+                            <li>Open source libraries and tools permitted</li>
+
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">⚖️</div>
+                        <h3>Judging Criteria</h3>
+                        <ul>
+                            <li>Innovation and theme relevance</li>
+                            <li>Technical complexity</li>
+                            <li>Presentation and impact</li>
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">⏱️</div>
+                        <h3>Timeline</h3>
+                        <ul>
+                            <li>Final submission: 04:30 PM sharp</li>
+                            <li>Push code to designated repo</li>
+                            <li>5‑minute pitch + demo</li>
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">📋</div>
+                        <h3>Disqualifiers</h3>
+                        <ul>
+                            <li>Late submission</li>
+                            <li>Off‑theme projects</li>
+                            <li>Plagiarism or prebuilt code</li>
+                        </ul>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">🛠️</div>
+                        <h3>Resources Provided</h3>
+                        <ul>
+                            <li>Wi‑Fi, power</li>
+                            <li>Mentor support</li>
+
+                        </ul>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="timeline-card-wrapper left">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <div class="card-time">08:45 - 09:45 AM</div>
-                    <div class="card-content">
-                        <h3>Briefing</h3>
-                        <p>A detailed session explaining the specific problem statements, judging criteria, and the "Women in Science" theme integration requirements.</p>
-                    </div>
-                </div>
+        <section class="cta-container">
+            <a href="#" class="register-btn">Register for Hackathon</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <img src="./assets/yen.png" alt="University Logo" class="footer-logo">
             </div>
-
-            <div class="timeline-card-wrapper right">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <div class="card-time">12:45 - 02:00 PM</div>
-                    <div class="card-content">
-                        <h3>Mentoring</h3>
-                        <p>Industry experts and academic leads visit each table to provide technical guidance, debug complex issues, and refine project roadmaps.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="timeline-card-wrapper left">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                    <div class="card-time">04:30 PM</div>
-                    <div class="card-content">
-                        <h3>Final Submission</h3>
-                        <p>Development stops. Teams push their final code, prepare their documentation, and ensure their prototypes are ready for the jury presentation.</p>
-                    </div>
-                </div>
+            <div class="footer-right">
+                <h4 style="color: var(--accent-soft); margin-bottom: 0.5rem; font-size: 1rem;">YENEPOYA (Deemed to be
+                    University)</h4>
+                <p class="footer-description">
+                    Yenepoya (Deemed to be University) brings you a world-class educational experience in the pristine
+                    surroundings of a tranquil South Indian town. Accredited as 'A+' by NAAC and ranked 95th in the NIRF
+                    ranking of 2024.
+                </p>
             </div>
         </div>
-    </section>
-
-    <!-- RULES & REGULATIONS -->
-    <section class="rules-section">
-        <div class="rules-container">
-            <div class="rules-header">
-                <span class="theme-label">Hackathon Protocol</span>
-                <h2>Rules & Regulations</h2>
-                <p style="color: #b0c9e0; margin-top: 0.8rem;">Fair play, collaboration & innovation — governed by these guidelines.</p>
-            </div>
-            <div class="rules-grid">
-                <div class="rule-card">
-                    <div class="rule-icon">👥</div>
-                    <h3>Team composition</h3>
-                    <ul>
-                        <li>2–4 members per team</li>
-                        <li>At least one woman member mandatory (theme alignment)</li>
-                        <li>Cross‑department teams encouraged</li>
-                    </ul>
-                </div>
-                <div class="rule-card">
-                    <div class="rule-icon">💻</div>
-                    <h3>Code of conduct</h3>
-                    <ul>
-                        <li>All code must be written during the event</li>
-                        <li>Open source libraries permitted</li>
-                        <li>No plagiarised work; any prebuilt solution leads to disqualification</li>
-                    </ul>
-                </div>
-                <div class="rule-card">
-                    <div class="rule-icon">⚖️</div>
-                    <h3>Judging criteria</h3>
-                    <ul>
-                        <li>Innovation & relevance to "Women in Science"</li>
-                        <li>Technical complexity & completion</li>
-                        <li>Presentation & impact</li>
-                    </ul>
-                </div>
-                <div class="rule-card">
-                    <div class="rule-icon">⏱️</div>
-                    <h3>Timeline & submissions</h3>
-                    <ul>
-                        <li>Final submission: 04:30 PM sharp</li>
-                        <li>Push code to designated repository</li>
-                        <li>3‑minute pitch + demo for jury</li>
-                    </ul>
-                </div>
-                <div class="rule-card">
-                    <div class="rule-icon">📋</div>
-                    <h3>Disqualifiers</h3>
-                    <ul>
-                        <li>Late submission or off‑theme projects</li>
-                        <li>Disruptive behaviour / inappropriate content</li>
-                        <li>Hardware damage or misuse of venue</li>
-                    </ul>
-                </div>
-                <div class="rule-card">
-                    <div class="rule-icon">🛠️</div>
-                    <h3>Resources</h3>
-                    <ul>
-                        <li>Wi‑Fi, power, and limited cloud credits</li>
-                        <li>Mentors available during mentoring slot</li>
-                        <li>Participants bring own laptops & dongles</li>
-                    </ul>
-                </div>
-            </div>
+        <div class="footer-bottom">
+            <p class="copyright">&copy; 2026 Yenepoya University. All rights reserved.</p>
+            <p class="developed-by">Designed and Developed by <span class="team-name"> Team Yenova </span></p>
         </div>
-    </section>
+    </footer>
 
-    <section class="cta-container">
-        <a href="#" class="register-btn">Register for Hackathon</a>
-    </section>
-</main>
+    <!-- BACK TO TOP BUTTON (up arrow) – links to hero section id="top" -->
+    <a href="#top" class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="30" height="30">
+            <path d="M12 4l-8 8h5v8h6v-8h5l-8-8z" />
+        </svg>
+    </a>
 
-<footer>
-    <div class="footer-container">
-        <div class="footer-left">
-            <img src="/assets/yen.png" alt="University Logo" class="footer-logo">
-        </div>
-        <div class="footer-right">
-            <h4 style="color: var(--accent-soft); margin-bottom: 0.5rem; font-size: 1rem;">YENEPOYA (Deemed to be University)</h4>
-            <p class="footer-description">
-                Yenepoya (Deemed to be University) brings you a world-class educational experience in the pristine
-                surroundings of a tranquil South Indian town. Accredited as 'A+' by NAAC and ranked 95th in the NIRF
-                ranking of 2024.
-            </p>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p class="copyright">&copy; 2026 Yenepoya University. All rights reserved.</p>
-        <p class="developed-by">Designed and Developed by <span class="team-name"> Team Yenova </span></p>
-    </div>
-</footer>
+    <script>
+        (function () {
+            const cards = document.querySelectorAll('.timeline-card-wrapper');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }
+                });
+            }, { threshold: 0.2 });
 
-<!-- BACK TO TOP BUTTON (up arrow) – links to hero section id="top" -->
-<a href="#top" class="back-to-top" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" width="30" height="30">
-        <path d="M12 4l-8 8h5v8h6v-8h5l-8-8z"/>
-    </svg>
-</a>
+            cards.forEach(card => observer.observe(card));
 
-<script>
-    (function () {
-        const cards = document.querySelectorAll('.timeline-card-wrapper');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateX(0)';
-                }
+            window.addEventListener('load', () => {
+                cards.forEach(card => {
+                    const rect = card.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateX(0)';
+                    }
+                });
             });
-        }, { threshold: 0.2 });
-
-        cards.forEach(card => observer.observe(card));
-
-        window.addEventListener('load', () => {
-            cards.forEach(card => {
-                const rect = card.getBoundingClientRect();
-                if (rect.top < window.innerHeight - 100) {
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateX(0)';
-                }
-            });
-        });
-    })();
-</script>
+        })();
+    </script>
 </body>
+
 </html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Science Day 2026 · Hackathon · Yenepoya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:        #0e0d0b;
+  --ink-soft:   #2a2825;
+  --ink-mute:   #7a7469;
+  --ink-faint:  #b8b2a9;
+  --paper:      #f5f2ec;
+  --paper-warm: #ede9e0;
+  --paper-dark: #e3ddd3;
+  --accent:     #1a3a2a;
+  --accent-lt:  #2d5c42;
+  --accent-rule:#c8b89a;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::after {
+  content:'';
+  position: fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:9000; mix-blend-mode:multiply;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  position: fixed; top:0; left:0; right:0; z-index:800;
+  padding: 0 4vw;
+  transition: background 0.5s, box-shadow 0.5s;
+}
+.masthead.solid {
+  background: rgba(245,242,236,0.93);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--accent-rule);
+}
+.masthead-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  border-bottom: 1px solid rgba(200,184,154,0.35);
+}
+.masthead-logo img { height: 40px; }
+nav ul { display:flex; gap:2.5rem; list-style:none; }
+nav a {
+  text-decoration:none;
+  font-size: 0.62rem; letter-spacing:0.22em; text-transform:uppercase;
+  color: var(--ink-mute); transition: color 0.2s;
+  position:relative;
+}
+nav a::after {
+  content:''; position:absolute; bottom:-2px; left:0; right:100%;
+  height:1px; background:var(--accent); transition:right 0.35s;
+}
+nav a:hover { color:var(--ink); }
+nav a:hover::after { right:0; }
+.mast-date {
+  font-family:'Cormorant Garamond',serif; font-size:0.8rem;
+  font-style:italic; color:var(--ink-mute);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  padding: 0 4vw; padding-top: 72px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; top:0; right:0;
+  width:48%; height:100%;
+  background:var(--paper-warm); z-index:0;
+}
+
+.hero-topbar {
+  grid-column:1/-1;
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 2.5rem 0 2rem;
+  border-bottom: 2px solid var(--ink);
+  position:relative; z-index:1;
+  opacity:0; animation: fi 0.6s 0.1s forwards;
+}
+.t-tiny { font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--ink-mute); }
+.mast-pub { font-family:'Cormorant Garamond',serif; font-size:1rem; font-style:italic; color:var(--ink-soft); }
+
+.hero-left {
+  grid-column:1; grid-row:2;
+  padding: 5vw 5vw 5vw 0;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; z-index:1;
+}
+.kicker {
+  display:flex; align-items:center; gap:1rem;
+  margin-bottom:2.5rem;
+  opacity:0; animation:fi 0.6s 0.3s forwards;
+}
+.kicker-bar { display:block; width:36px; height:1px; background:var(--accent); }
+.kicker-txt { font-size:0.6rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+
+.hero-h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(4rem, 8vw, 9rem);
+  font-weight:300; line-height:0.88;
+  letter-spacing:-0.035em; color:var(--ink);
+  margin-bottom:3rem;
+  opacity:0; animation:su 0.9s 0.5s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-h1 em { font-style:italic; color:var(--accent); }
+.hero-h1 .yr {
+  display:block; font-size:0.38em; letter-spacing:0.1em;
+  color:var(--ink-faint); font-style:normal; font-weight:600;
+  font-family:'Instrument Sans',sans-serif; text-transform:uppercase;
+  margin-top:0.5em;
+}
+
+.hero-deck {
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(0.9rem,1.3vw,1.15rem);
+  line-height:1.8; color:var(--ink-soft); max-width:380px;
+  margin-bottom:3rem;
+  opacity:0; animation:fi 0.7s 0.9s forwards;
+}
+
+.hero-meta {
+  display:flex; gap:3rem; padding-top:2rem;
+  border-top:1px solid var(--accent-rule);
+  opacity:0; animation:fi 0.7s 1.1s forwards;
+}
+.meta-label { display:block; font-size:0.55rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:0.4rem; }
+.meta-val { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:var(--ink); line-height:1.1; letter-spacing:-0.01em; }
+
+.hero-right {
+  grid-column:2; grid-row:2;
+  padding:5vw 0 5vw 5vw;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; z-index:1;
+  opacity:0; animation:fi 0.8s 0.7s forwards;
+}
+.drop-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(10rem,20vw,21rem); font-weight:700; line-height:0.85;
+  color:var(--paper-dark);
+  position:absolute; top:-1rem; right:-1vw; z-index:0;
+  pointer-events:none; user-select:none; letter-spacing:-0.06em;
+}
+.theme-block { position:relative; }
+.theme-inner {
+  position:relative; z-index:1;
+  padding:4rem 3rem; background:var(--accent); color:var(--paper);
+  margin:0 1rem; border-radius:2px;
+}
+.theme-tag { font-size:0.55rem; letter-spacing:0.35em; text-transform:uppercase; color:rgba(245,242,236,0.45); margin-bottom:1.5rem; display:block; }
+.theme-txt {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.7rem,2.8vw,2.5rem); font-weight:400; font-style:italic;
+  line-height:1.25; color:var(--paper);
+}
+.theme-txt strong { font-style:normal; font-weight:700; display:block; font-size:0.82em; letter-spacing:0.02em; }
+.venue-strip {
+  margin:2rem 1rem 0; padding:1.25rem 1.5rem;
+  background:var(--paper-warm); border-left:3px solid var(--accent);
+  display:flex; justify-content:space-between; align-items:center;
+}
+.venue-val { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:600; color:var(--ink); }
+
+.hero-bottom {
+  grid-column:1/-1;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.5rem 0; border-top:1px solid var(--accent-rule);
+  position:relative; z-index:1;
+  opacity:0; animation:fi 0.6s 1.4s forwards;
+}
+.scroll-ind { display:flex; align-items:center; gap:1rem; color:var(--ink-mute); font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; }
+.scroll-bar { width:60px; height:1px; background:var(--accent-rule); position:relative; overflow:hidden; }
+.scroll-bar::after {
+  content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:var(--accent);
+  animation: sm 2s ease-in-out infinite;
+}
+@keyframes sm { 0%{left:-100%} 50%{left:0%} 100%{left:100%} }
+
+/* ── SECTION HEADER ── */
+.sec-hd {
+  padding:7rem 4vw 5rem;
+  display:grid; grid-template-columns:1fr 2px 2fr; gap:4vw; align-items:start;
+  border-bottom:1px solid var(--accent-rule);
+}
+.sec-hd.dark { border-bottom-color: rgba(200,184,154,0.15); }
+.sec-num { font-family:'Cormorant Garamond',serif; font-size:5rem; font-weight:300; color:var(--paper-dark); line-height:1; letter-spacing:-0.05em; }
+.sec-num.inv { color:rgba(245,242,236,0.07); }
+.vbar { width:2px; height:60px; background:var(--ink); margin-top:0.5rem; }
+.vbar.inv { background:rgba(200,184,154,0.2); }
+.sec-label { font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; font-weight:600; color:var(--accent); display:block; margin-bottom:1rem; }
+.sec-label.inv { color:var(--accent-rule); }
+.sec-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,4vw,4.5rem); font-weight:600; line-height:0.95; letter-spacing:-0.03em; color:var(--ink); }
+.sec-title.inv { color:var(--paper); }
+.sec-body { font-family:'Libre Baskerville',serif; font-size:0.9rem; line-height:1.85; color:var(--ink-mute); max-width:440px; margin-top:1.5rem; }
+.sec-body.inv { color:rgba(245,242,236,0.45); }
+
+/* ── TIMELINE ── */
+.tl-outer { padding:0 4vw 8rem; background:var(--paper); }
+.tl-entries { position:relative; }
+.tl-entries::before {
+  content:''; position:absolute;
+  left:calc(10rem + 2vw); top:0; bottom:0;
+  width:1px; background:var(--accent-rule);
+}
+
+.tl-row {
+  display:grid; grid-template-columns:10rem 1px 1fr; gap:0 3vw;
+  padding:4rem 0; border-bottom:1px solid var(--paper-dark);
+  position:relative;
+  opacity:0; transform:translateY(20px);
+  transition:opacity 0.7s, transform 0.7s cubic-bezier(.16,1,.3,1);
+}
+.tl-row.visible { opacity:1; transform:none; }
+.tl-row:last-child { border-bottom:none; }
+
+.tl-t { text-align:right; padding-right:3vw; padding-top:0.2rem; }
+.tl-time { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; color:var(--ink); letter-spacing:-0.02em; display:block; }
+.tl-note { font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--ink-faint); margin-top:0.4rem; display:block; }
+
+.tl-mid { position:relative; display:flex; justify-content:center; }
+.tl-dot {
+  position:absolute; top:0.3rem; left:50%;
+  width:9px; height:9px; border-radius:50%;
+  background:var(--paper); border:1.5px solid var(--accent-rule);
+  transform:translateX(-50%); z-index:2;
+  transition:border-color 0.3s, background 0.3s;
+}
+.tl-row:hover .tl-dot { border-color:var(--accent); background:var(--accent); }
+.tl-dot.on { background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 4px rgba(26,58,42,0.12); }
+
+.tl-c {}
+.tl-idx { font-size:0.55rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:1rem; display:block; }
+.tl-ttl { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,2.5vw,2.8rem); font-weight:600; color:var(--ink); line-height:1; letter-spacing:-0.025em; margin-bottom:1.25rem; }
+.tl-body { font-family:'Libre Baskerville',serif; font-size:0.88rem; line-height:1.85; color:var(--ink-mute); max-width:520px; }
+
+/* Featured row */
+.tl-row.feat {
+  background:var(--accent);
+  margin:0 -4vw; padding:4rem 4vw 4rem calc(4vw + 10rem + 3vw);
+  grid-template-columns:0 0 1fr;
+}
+.tl-row.feat .tl-t, .tl-row.feat .tl-mid { display:none; }
+.tl-row.feat .tl-idx { color:rgba(245,242,236,0.35); }
+.tl-row.feat .tl-ttl { color:var(--paper); }
+.tl-row.feat .tl-body { color:rgba(245,242,236,0.6); }
+.feat-meta {
+  display:flex; gap:3rem; margin-top:2.5rem; padding-top:2rem;
+  border-top:1px solid rgba(200,184,154,0.2);
+}
+.fm-label { font-size:0.55rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(245,242,236,0.35); display:block; margin-bottom:0.3rem; }
+.fm-val { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:var(--paper); line-height:1; }
+.live-badge {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background:rgba(245,242,236,0.08); border:1px solid rgba(245,242,236,0.18);
+  padding:0.28rem 0.75rem; font-size:0.55rem; letter-spacing:0.2em;
+  text-transform:uppercase; color:rgba(245,242,236,0.65); margin-bottom:1.5rem;
+}
+.live-dot { width:6px; height:6px; border-radius:50%; background:#6fffb0; animation:bl 1.5s infinite; }
+@keyframes bl { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* ── RULES ── */
+.rules-out {
+  background:var(--ink); color:var(--paper);
+  padding:0 4vw 8rem; position:relative; overflow:hidden;
+}
+.rules-ghost {
+  position:absolute; bottom:-5rem; right:-2vw;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(8rem,18vw,18rem); font-weight:700;
+  color:rgba(245,242,236,0.025); line-height:1;
+  letter-spacing:-0.06em; pointer-events:none; user-select:none;
+}
+
+.rules-grid {
+  margin-top:4rem;
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:1px;
+  background:rgba(200,184,154,0.1);
+}
+
+.rc {
+  background:var(--ink); padding:3rem; position:relative; overflow:hidden;
+  opacity:0; transform:translateY(18px);
+  transition:opacity 0.6s, transform 0.6s cubic-bezier(.16,1,.3,1), background 0.3s;
+}
+.rc.visible { opacity:1; transform:none; }
+.rc:hover { background:var(--ink-soft); }
+.rc:nth-child(1) { grid-row:span 2; }
+.rc::before {
+  content:''; position:absolute; top:0; left:0; right:100%;
+  height:2px; background:linear-gradient(90deg,var(--accent-lt),var(--accent-rule));
+  transition:right 0.5s;
+}
+.rc:hover::before { right:0; }
+.rc-n {
+  font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300;
+  color:rgba(245,242,236,0.06); position:absolute; top:1.5rem; right:2rem;
+  line-height:1; letter-spacing:-0.04em; transition:color 0.3s;
+}
+.rc:hover .rc-n { color:rgba(245,242,236,0.11); }
+.rc-icon { font-size:1.4rem; margin-bottom:1.5rem; display:block; }
+.rc-title { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; color:var(--paper); letter-spacing:-0.02em; margin-bottom:1.5rem; line-height:1.1; }
+.rc-list { list-style:none; display:flex; flex-direction:column; gap:0.75rem; }
+.rc-list li { font-family:'Libre Baskerville',serif; font-size:0.82rem; line-height:1.6; color:rgba(245,242,236,0.48); padding-left:1.2rem; position:relative; }
+.rc-list li::before { content:'·'; position:absolute; left:0; color:var(--accent-rule); font-size:1.2rem; line-height:1.2; }
+
+/* ── CTA ── */
+.cta-sec {
+  min-height:80vh; display:flex; align-items:center; justify-content:center;
+  background:var(--paper-warm); position:relative; overflow:hidden;
+  padding:8rem 4vw;
+}
+.cta-vert {
+  position:absolute; left:2.5vw; top:50%;
+  transform:translateY(-50%) rotate(-90deg);
+  font-size:0.55rem; letter-spacing:0.35em; text-transform:uppercase;
+  color:var(--ink-faint); white-space:nowrap;
+}
+.cta-c { position:absolute; border-radius:50%; border:1px solid var(--paper-dark); pointer-events:none; }
+.cta-c1 { width:600px; height:600px; top:50%; left:50%; transform:translate(-50%,-50%); }
+.cta-c2 { width:400px; height:400px; top:50%; left:50%; transform:translate(-50%,-50%); }
+.cta-c3 { width:200px; height:200px; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--paper-dark); }
+
+.cta-inner {
+  position:relative; z-index:2; text-align:center; max-width:680px;
+  opacity:0; transform:translateY(30px);
+  transition:opacity 0.8s, transform 0.8s cubic-bezier(.16,1,.3,1);
+}
+.cta-inner.visible { opacity:1; transform:none; }
+.cta-kicker {
+  font-size:0.6rem; letter-spacing:0.35em; text-transform:uppercase;
+  color:var(--accent); font-weight:600; margin-bottom:2rem;
+  display:flex; align-items:center; justify-content:center; gap:1rem;
+}
+.cta-kicker::before, .cta-kicker::after { content:''; display:block; width:30px; height:1px; background:var(--accent); }
+.cta-h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,7vw,7rem); font-weight:300;
+  line-height:0.9; letter-spacing:-0.035em; color:var(--ink); margin-bottom:2rem;
+}
+.cta-h2 em { font-style:italic; color:var(--accent); }
+.cta-sub { font-family:'Libre Baskerville',serif; font-size:0.95rem; line-height:1.8; color:var(--ink-mute); margin-bottom:3.5rem; }
+
+.btn-ed {
+  display:inline-flex; align-items:center; gap:1.5rem;
+  padding:1.1rem 2.5rem; background:var(--ink); color:var(--paper);
+  text-decoration:none; font-size:0.65rem; letter-spacing:0.25em;
+  text-transform:uppercase; font-weight:600;
+  border:1px solid var(--ink); position:relative; overflow:hidden;
+  transition:border-color 0.3s;
+}
+.btn-ed::before {
+  content:''; position:absolute; inset:0;
+  background:var(--accent); transform:translateX(-101%);
+  transition:transform 0.4s cubic-bezier(.16,1,.3,1); z-index:0;
+}
+.btn-ed:hover::before { transform:translateX(0); }
+.btn-ed:hover { border-color:var(--accent); }
+.btn-ed span, .btn-ed .ar { position:relative; z-index:1; }
+.btn-ed .ar { transition:transform 0.3s; }
+.btn-ed:hover .ar { transform:translateX(5px); }
+
+/* ── FOOTER ── */
+footer { background:var(--ink); color:var(--paper); padding:5rem 4vw 3rem; }
+.ft-grid { display:grid; grid-template-columns:1fr 2fr; gap:6vw; margin-bottom:3rem; padding-bottom:3rem; border-bottom:1px solid rgba(200,184,154,0.12); }
+.ft-logo img { height:48px; filter:brightness(10); opacity:0.7; }
+.ft-uni { font-family:'Cormorant Garamond',serif; font-size:0.8rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent-rule); margin-bottom:0.75rem; font-style:italic; }
+.ft-desc { font-family:'Libre Baskerville',serif; font-size:0.82rem; line-height:1.8; color:rgba(245,242,236,0.38); max-width:480px; }
+.ft-btm { display:flex; justify-content:space-between; align-items:center; }
+.ft-copy { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,242,236,0.22); }
+.ft-cred { font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,242,236,0.22); }
+.ft-cred strong { color:var(--accent-rule); font-weight:600; }
+
+/* ── BTT ── */
+.btt {
+  position:fixed; bottom:2.5rem; right:2.5rem;
+  display:flex; align-items:center; gap:0.7rem;
+  text-decoration:none; font-size:0.55rem; letter-spacing:0.25em;
+  text-transform:uppercase; color:var(--ink-mute); z-index:900;
+  opacity:0; pointer-events:none; transition:opacity 0.4s, color 0.2s;
+}
+.btt.on { opacity:1; pointer-events:all; }
+.btt:hover { color:var(--ink); }
+.btt-box { width:32px; height:32px; border:1px solid currentColor; display:flex; align-items:center; justify-content:center; transition:background 0.2s, color 0.2s; }
+.btt:hover .btt-box { background:var(--ink); color:var(--paper); }
+.btt svg { width:12px; height:12px; fill:currentColor; }
+
+/* ── KEYFRAMES ── */
+@keyframes fi { from{opacity:0} to{opacity:1} }
+@keyframes su { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:none} }
+
+/* ── MOBILE ── */
+@media(max-width:880px){
+  .masthead nav, .mast-date { display:none; }
+  .masthead-inner { height:60px; }
+  .hero { grid-template-columns:1fr; }
+  .hero::before { display:none; }
+  .hero-left { grid-column:1; grid-row:2; padding:3rem 0; }
+  .hero-right { grid-column:1; grid-row:3; background:var(--paper-warm); margin:0 -4vw; padding:3rem 4vw; }
+  .drop-num { display:none; }
+  .hero-bottom { grid-row:4; }
+  .sec-hd { grid-template-columns:1fr; gap:1.5rem; padding:5rem 4vw 3rem; }
+  .sec-hd>*:nth-child(2) { display:none; }
+  .tl-entries::before { left:0; }
+  .tl-row { grid-template-columns:0 1px 1fr; padding-left:2rem; }
+  .tl-t { display:none; }
+  .tl-row.feat { padding-left:2rem; margin:0 -4vw; padding-right:4vw; }
+  .rules-grid { grid-template-columns:1fr; }
+  .rc:nth-child(1) { grid-row:span 1; }
+  .cta-sec { min-height:auto; padding:6rem 4vw; }
+  .cta-c1, .cta-c2 { display:none; }
+  .cta-vert { display:none; }
+  .ft-grid { grid-template-columns:1fr; gap:2rem; }
+  .ft-btm { flex-direction:column; gap:0.75rem; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead" id="mast">
+  <div class="masthead-inner">
+    <div class="masthead-logo"><img src="/assets/yenepoya.png" alt="Yenepoya University"></div>
+    <nav><ul>
+      <li><a href="#top">Home</a></li>
+      <li><a href="#timeline">Schedule</a></li>
+      <li><a href="#rules">Rules</a></li>
+      <li><a href="#register">Register</a></li>
+    </ul></nav>
+    <span class="mast-date">Feb 24, 2026 — Mangaluru</span>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="top">
+
+  <div class="hero-topbar">
+    <span class="t-tiny">Vol. I · Issue I</span>
+    <span class="mast-pub">Yenepoya University Hackathon</span>
+    <span class="t-tiny" style="text-align:right">National Science Day&ensp;·&ensp;2026</span>
+  </div>
+
+  <div class="hero-left">
+    <div class="kicker">
+      <span class="kicker-bar"></span>
+      <span class="kicker-txt">8-Hour Hackathon</span>
+    </div>
+    <h1 class="hero-h1">
+      National<br><em>Science</em><br>Day
+      <span class="yr">2026</span>
+    </h1>
+    <p class="hero-deck">
+      An intensive sprint of invention, mentorship, and discovery — where the next generation of scientists build the future of Bharat in a single day.
+    </p>
+    <div class="hero-meta">
+      <div>
+        <span class="meta-label">Date</span>
+        <span class="meta-val">24 February<br>2026</span>
+      </div>
+      <div>
+        <span class="meta-label">Duration</span>
+        <span class="meta-val">08 Hours</span>
+      </div>
+      <div>
+        <span class="meta-label">Format</span>
+        <span class="meta-val">In-Person</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="theme-block">
+      <div class="drop-num">26</div>
+      <div class="theme-inner">
+        <span class="theme-tag">Theme for Hackathon</span>
+        <p class="theme-txt">
+          <strong>Women in Science</strong>
+          Catalysing<br>Viksit Bharat
+        </p>
+      </div>
+      <div class="venue-strip">
+        <span class="t-tiny">Venue</span>
+        <span class="venue-val">YMK Auditorium, Kulur</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="scroll-ind">
+      <div class="scroll-bar"></div>
+      Scroll to explore
+    </div>
+    <span class="t-tiny">NAAC A+ · NIRF Ranked 95</span>
+  </div>
+
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="sec-hd reveal">
+    <div><span class="sec-num">01</span></div>
+    <div class="vbar"></div>
+    <div>
+      <span class="sec-label">The Roadmap</span>
+      <h2 class="sec-title">Event Flow</h2>
+      <p class="sec-body">An intensive 8-hour journey from concept to reality. Every minute is deliberate, every hour purposeful.</p>
+    </div>
+  </div>
+
+  <div class="tl-outer">
+    <div class="tl-entries">
+
+      <div class="tl-row">
+        <div class="tl-t"><span class="tl-time">08:15</span><span class="tl-note">AM</span></div>
+        <div class="tl-mid"><div class="tl-dot"></div></div>
+        <div class="tl-c">
+          <span class="tl-idx">01 of 05</span>
+          <h3 class="tl-ttl">Reporting</h3>
+          <p class="tl-body">Participants check-in and set up their workstations. Final environment checks and technical registrations are completed. Teams confirm their members and collect their kits.</p>
+        </div>
+      </div>
+
+      <div class="tl-row feat">
+        <div class="tl-t"></div><div class="tl-mid"></div>
+        <div class="tl-c">
+          <div class="live-badge"><span class="live-dot"></span> Hackathon Begins</div>
+          <span class="tl-idx">02 of 05 · 08:30 AM</span>
+          <h3 class="tl-ttl">The Sprint Begins</h3>
+          <p class="tl-body">The countdown ends and the 8-hour sprint officially kicks off. Teams begin brainstorming their core architecture and initial logic. This is the moment everything begins.</p>
+          <div class="feat-meta">
+            <div><span class="fm-label">Time</span><span class="fm-val">08:30 AM</span></div>
+            <div><span class="fm-label">Duration</span><span class="fm-val">8 Hours</span></div>
+            <div><span class="fm-label">Team Size</span><span class="fm-val">2–4 Members</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-t"><span class="tl-time">08:45</span><span class="tl-note">AM – 09:45 AM</span></div>
+        <div class="tl-mid"><div class="tl-dot"></div></div>
+        <div class="tl-c">
+          <span class="tl-idx">03 of 05</span>
+          <h3 class="tl-ttl">Briefing</h3>
+          <p class="tl-body">A detailed session explaining the specific problem statements, judging criteria, and the "Women in Science" theme integration requirements. All clarifications answered live.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-t"><span class="tl-time">12:45</span><span class="tl-note">PM – 02:00 PM</span></div>
+        <div class="tl-mid"><div class="tl-dot on"></div></div>
+        <div class="tl-c">
+          <span class="tl-idx">04 of 05</span>
+          <h3 class="tl-ttl">Mentoring</h3>
+          <p class="tl-body">Industry experts and academic leads visit each table to provide technical guidance, debug complex issues, and refine project roadmaps. Your single best opportunity for a course correction.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-t"><span class="tl-time">04:30</span><span class="tl-note">PM</span></div>
+        <div class="tl-mid"><div class="tl-dot"></div></div>
+        <div class="tl-c">
+          <span class="tl-idx">05 of 05</span>
+          <h3 class="tl-ttl">Final Submission</h3>
+          <p class="tl-body">Development stops. Teams push their final code, prepare their documentation, and ensure their prototypes are ready for the jury presentation. A 3-minute pitch and live demo follows.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules" class="rules-out">
+  <div class="rules-ghost">Rules</div>
+  <div class="sec-hd dark reveal">
+    <div><span class="sec-num inv">02</span></div>
+    <div class="vbar inv"></div>
+    <div>
+      <span class="sec-label inv">Hackathon Protocol</span>
+      <h2 class="sec-title inv">Rules &amp;<br>Regulations</h2>
+      <p class="sec-body inv">Fair play, deep collaboration, and relentless innovation — all governed by these six principles.</p>
+    </div>
+  </div>
+  <div class="rules-grid">
+
+    <div class="rc">
+      <div class="rc-n">01</div>
+      <span class="rc-icon">👥</span>
+      <div class="rc-title">Team Composition</div>
+      <ul class="rc-list">
+        <li>2–4 members per team, registered before event day</li>
+        <li>At least one woman member mandatory — aligning with the hackathon's core theme</li>
+        <li>Cross-department and interdisciplinary teams actively encouraged</li>
+      </ul>
+    </div>
+
+    <div class="rc">
+      <div class="rc-n">02</div>
+      <span class="rc-icon">💻</span>
+      <div class="rc-title">Code of Conduct</div>
+      <ul class="rc-list">
+        <li>All code must be written during the event window</li>
+        <li>Open source libraries and frameworks are permitted</li>
+        <li>No plagiarised work; prebuilt solutions lead to disqualification</li>
+      </ul>
+    </div>
+
+    <div class="rc">
+      <div class="rc-n">03</div>
+      <span class="rc-icon">⚖️</span>
+      <div class="rc-title">Judging Criteria</div>
+      <ul class="rc-list">
+        <li>Innovation &amp; relevance to the "Women in Science" theme</li>
+        <li>Technical complexity &amp; degree of completion</li>
+        <li>Quality of presentation and measurable societal impact</li>
+      </ul>
+    </div>
+
+    <div class="rc">
+      <div class="rc-n">04</div>
+      <span class="rc-icon">⏱️</span>
+      <div class="rc-title">Timeline &amp; Submissions</div>
+      <ul class="rc-list">
+        <li>Final submission: 04:30 PM sharp — no extensions</li>
+        <li>Push code to the designated repository link</li>
+        <li>3-minute pitch followed by a live demo before the jury</li>
+      </ul>
+    </div>
+
+    <div class="rc">
+      <div class="rc-n">05</div>
+      <span class="rc-icon">📋</span>
+      <div class="rc-title">Disqualifiers</div>
+      <ul class="rc-list">
+        <li>Late submission or projects off the given theme</li>
+        <li>Disruptive behaviour or inappropriate content</li>
+        <li>Hardware damage or misuse of venue resources</li>
+      </ul>
+    </div>
+
+    <div class="rc">
+      <div class="rc-n">06</div>
+      <span class="rc-icon">🛠️</span>
+      <div class="rc-title">Resources Provided</div>
+      <ul class="rc-list">
+        <li>High-speed Wi-Fi, power, and limited cloud credits</li>
+        <li>Mentors available 12:45–2:00 PM only</li>
+        <li>Participants bring own laptops, dongles, accessories</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="register" class="cta-sec">
+  <span class="cta-vert">Yenepoya University · National Science Day 2026</span>
+  <div class="cta-c cta-c1"></div>
+  <div class="cta-c cta-c2"></div>
+  <div class="cta-c cta-c3"></div>
+  <div class="cta-inner">
+    <div class="cta-kicker">Register Now</div>
+    <h2 class="cta-h2">Ready to<br><em>Innovate?</em></h2>
+    <p class="cta-sub">Join the brightest minds on February&nbsp;24th and build something that matters. Eight hours. One chance. Limitless impact on the future of Indian science.</p>
+    <a href="#" class="btn-ed"><span>Register for Hackathon</span><span class="ar">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ft-grid">
+    <div class="ft-logo"><img src="/assets/yen.png" alt="Yenepoya"></div>
+    <div>
+      <div class="ft-uni">Yenepoya (Deemed to be University)</div>
+      <p class="ft-desc">Yenepoya (Deemed to be University) brings a world-class educational experience to the tranquil landscape of South India. Accredited 'A+' by NAAC and ranked 95th in NIRF 2024.</p>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <span class="ft-copy">© 2026 Yenepoya University — All rights reserved</span>
+    <span class="ft-cred">Designed &amp; Developed by <strong>Team Yenova</strong></span>
+  </div>
+</footer>
+
+<a href="#top" class="btt" id="btt" aria-label="Back to top">
+  <div class="btt-box"><svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg></div>
+  Top
+</a>
+
+<script>
+/* Header + BTT */
+const mast = document.getElementById('mast');
+const btt  = document.getElementById('btt');
+window.addEventListener('scroll', () => {
+  mast.classList.toggle('solid', scrollY > 80);
+  btt.classList.toggle('on', scrollY > 400);
+}, {passive:true});
+
+/* Reveal */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.tl-row,.rc,.cta-inner,.reveal').forEach(el=>obs.observe(el));
+
+/* Stagger rules */
+document.querySelectorAll('.rc').forEach((c,i) => { c.style.transitionDelay = (i*0.08)+'s'; });
+
+/* Parallax hero heading */
+const h1 = document.querySelector('.hero-h1');
+window.addEventListener('scroll', () => {
+  if(h1) h1.style.transform = `translateY(${scrollY * 0.055}px)`;
+}, {passive:true});
+
+/* Magnetic CTA button */
+const btn = document.querySelector('.btn-ed');
+if(btn){
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    btn.style.transform = `translate(${(e.clientX-r.left-r.width/2)*0.08}px,${(e.clientY-r.top-r.height/2)*0.1}px)`;
+  });
+  btn.addEventListener('mouseleave', () => btn.style.transform = '');
+}
+</script>
+</body>
+</html>
